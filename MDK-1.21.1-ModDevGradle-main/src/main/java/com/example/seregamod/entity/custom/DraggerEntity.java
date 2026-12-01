@@ -4,6 +4,7 @@ import com.example.seregamod.client.fx.BoneBoundEffectExecutor;
 import com.example.seregamod.goals.DirectionalAttackAimGoal;
 import com.example.seregamod.goals.DraggerPullGoal;
 import com.example.seregamod.goals.DraggerWebShootGoal;
+import com.example.seregamod.goals.MeleeAttackGoal;
 import com.lowdragmc.photon.client.fx.FX;
 import com.lowdragmc.photon.client.fx.FXHelper;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -18,7 +19,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -75,10 +75,10 @@ public class DraggerEntity extends InterfaceEntity implements GeoEntity {
         this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(
                 this, Player.class, 10,
                 false, false, null));
-
-        this.goalSelector.addGoal(1, new DraggerPullGoal(this, this.range));
-        this.goalSelector.addGoal(2, new DraggerWebShootGoal(this, this.range));
-        this.goalSelector.addGoal(3, new DirectionalAttackAimGoal<>(this, 13));
+        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 20, 5, 6));
+        this.goalSelector.addGoal(2, new DraggerPullGoal(this, this.range));
+        this.goalSelector.addGoal(3, new DraggerWebShootGoal(this, this.range));
+        this.goalSelector.addGoal(4, new DirectionalAttackAimGoal<>(this, 13));
 //        this.goalSelector.addGoal(0, new JumpAttackGoal(this));
 //        this.goalSelector.addGoal(1, new MeleeAttackGoal(
 //                this, 1.0f, true
@@ -150,18 +150,18 @@ public class DraggerEntity extends InterfaceEntity implements GeoEntity {
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
         // Контроллер 1: IDLE (простой) — играет всегда
         controllers.add(new AnimationController<>(this, "idle", 5, state -> {
-            return state.setAndContinue(RawAnimation.begin().thenLoop("IDLE"));
+            return state.setAndContinue(RawAnimation.begin().thenLoop("idle"));
         }));
 
         // Контроллер 2: attack (атака) — запускается вручную
         controllers.add(new AnimationController<>(this, "attack", 0, state -> PlayState.STOP)
-                .triggerableAnim("attack", RawAnimation.begin().thenPlay("attack"))
+                .triggerableAnim("attack", RawAnimation.begin().thenPlay("melee_attack"))
                 .triggerableAnim("pull_web", RawAnimation.begin().thenPlay("pull_web"))
                 );
     }
 
     // Метод для запуска анимации атаки
-    public void playAttackAnimation() {
+    public void playMeleeAttackAnimation() {
         this.stopTriggeredAnim("attack", "attack");
         this.triggerAnim("attack", "attack");
     }
