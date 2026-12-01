@@ -50,6 +50,7 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.ZERGLING_EGG);
                 output.accept(ModItems.STOMPER_EGG);
                 output.accept(ModItems.FORWARDER_EGG);
+                output.accept(ModItems.HYDRALISK_EGG);
 
                 output.accept(ModItems.ROPE_ITEM);
 

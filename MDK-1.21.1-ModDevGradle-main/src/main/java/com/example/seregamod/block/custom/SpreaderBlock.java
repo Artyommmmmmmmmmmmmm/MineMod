@@ -46,15 +46,22 @@ public class SpreaderBlock extends Block implements EntityBlock {
         if (level.getBlockEntity(pos) instanceof SpreaderBlockEntity spreader) {
             BlockPos blockPos = spreader.getStoredBlock();
             if (blockPos != null && level.getBlockState(blockPos).isAir()) {
-//                level.destroyBlock(pos, false);
-                level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+                if (level.getBlockEntity(pos) instanceof SpreaderBlockEntity entity) {
+                    if (entity.getStoredBlockState() != null) {
+                        level.setBlock(pos, entity.getStoredBlockState(), 3);
+                    } else {
+                        level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+                    }
+                }
+
+
                 return;
             }
         }
         if (energy < 1) {
-            if (Math.random() > 0.99) {
-                level.setBlock(pos, ModBlocks.TUMOR_BLOCK.get().defaultBlockState(), 3);
-            }
+//            if (Math.random() > 0.98) {
+//                level.setBlock(pos, ModBlocks.TUMOR_BLOCK.get().defaultBlockState(), 3);
+//            }
             return;
         }
         int newEnergy = energy-10;
@@ -146,47 +153,22 @@ public class SpreaderBlock extends Block implements EntityBlock {
             BlockState neighborState = level.getBlockState(neighborPos);
             if (!neighborState.isAir() && !neighborState.is(ModTags.Blocks.SATURN_TAG)) {
                 if (direction == Direction.UP && moveUp && isInfestable(neighborState)) {
-                    level.setBlock(neighborPos, ModBlocks.SPREADER_BLOCK.get().defaultBlockState().setValue(ENERGY, newEnergy), 3);
-                    if (level.getBlockEntity(neighborPos) instanceof SpreaderBlockEntity spreader) {
-                        if (level.getBlockEntity(pos) instanceof SpreaderBlockEntity spreaderOG) {
-                            spreader.setStoredBlock(spreaderOG.getStoredBlock());
-                        }
-                    }
+                    setNextSpreader(level, neighborPos, pos, newEnergy);
+
                 } else if (direction == Direction.DOWN && moveDown && isInfestable(neighborState)) {
-                    level.setBlock(neighborPos, ModBlocks.SPREADER_BLOCK.get().defaultBlockState().setValue(ENERGY, newEnergy), 3);
-                    if (level.getBlockEntity(neighborPos) instanceof SpreaderBlockEntity spreader) {
-                        if (level.getBlockEntity(pos) instanceof SpreaderBlockEntity spreaderOG) {
-                            spreader.setStoredBlock(spreaderOG.getStoredBlock());
-                        }
-                    }
+                    setNextSpreader(level, neighborPos, pos, newEnergy);
+
                 } else if (direction == Direction.NORTH && moveNorth && isInfestable(neighborState)) {
-                    level.setBlock(neighborPos, ModBlocks.SPREADER_BLOCK.get().defaultBlockState().setValue(ENERGY, newEnergy), 3);
-                    if (level.getBlockEntity(neighborPos) instanceof SpreaderBlockEntity spreader) {
-                        if (level.getBlockEntity(pos) instanceof SpreaderBlockEntity spreaderOG) {
-                            spreader.setStoredBlock(spreaderOG.getStoredBlock());
-                        }
-                    }
+                    setNextSpreader(level, neighborPos, pos, newEnergy);
+
                 } else if (direction == Direction.SOUTH && moveSouth && isInfestable(neighborState)) {
-                    level.setBlock(neighborPos, ModBlocks.SPREADER_BLOCK.get().defaultBlockState().setValue(ENERGY, newEnergy), 3);
-                    if (level.getBlockEntity(neighborPos) instanceof SpreaderBlockEntity spreader) {
-                        if (level.getBlockEntity(pos) instanceof SpreaderBlockEntity spreaderOG) {
-                            spreader.setStoredBlock(spreaderOG.getStoredBlock());
-                        }
-                    }
+                    setNextSpreader(level, neighborPos, pos, newEnergy);
+
                 } else if (direction == Direction.EAST && moveEast && isInfestable(neighborState)) {
-                    level.setBlock(neighborPos, ModBlocks.SPREADER_BLOCK.get().defaultBlockState().setValue(ENERGY, newEnergy), 3);
-                    if (level.getBlockEntity(neighborPos) instanceof SpreaderBlockEntity spreader) {
-                        if (level.getBlockEntity(pos) instanceof SpreaderBlockEntity spreaderOG) {
-                            spreader.setStoredBlock(spreaderOG.getStoredBlock());
-                        }
-                    }
+                    setNextSpreader(level, neighborPos, pos, newEnergy);
+
                 } else if (direction == Direction.WEST && moveWest && isInfestable(neighborState)) {
-                    level.setBlock(neighborPos, ModBlocks.SPREADER_BLOCK.get().defaultBlockState().setValue(ENERGY, newEnergy), 3);
-                    if (level.getBlockEntity(neighborPos) instanceof SpreaderBlockEntity spreader) {
-                        if (level.getBlockEntity(pos) instanceof SpreaderBlockEntity spreaderOG) {
-                            spreader.setStoredBlock(spreaderOG.getStoredBlock());
-                        }
-                    }
+                    setNextSpreader(level, neighborPos, pos, newEnergy);
                 }
 
             }
@@ -195,7 +177,7 @@ public class SpreaderBlock extends Block implements EntityBlock {
     }
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
-        level.scheduleTick(pos, this, 10);
+        level.scheduleTick(pos, this, 1);
         if (level.getBlockEntity(pos) instanceof SpreaderBlockEntity spreader) {
             if (spreader.getStoredBlock() == null) {
                 spreader.setStoredBlock(pos);
@@ -211,7 +193,7 @@ public class SpreaderBlock extends Block implements EntityBlock {
     @Override
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
         if (!level.getBlockTicks().hasScheduledTick(pos, this)) {
-            level.scheduleTick(pos, this, 2);
+            level.scheduleTick(pos, this, 1);
         }
 
         super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
@@ -234,6 +216,16 @@ public class SpreaderBlock extends Block implements EntityBlock {
 //            }
 //        super.stepOn(level, pos, state, entity);
 //    }
+    private void setNextSpreader(Level level, BlockPos neighborPos, BlockPos pos, int newEnergy) {
+        BlockState state = level.getBlockState(neighborPos);
+        level.setBlock(neighborPos, ModBlocks.SPREADER_BLOCK.get().defaultBlockState().setValue(ENERGY, newEnergy), 3);
+        if (level.getBlockEntity(neighborPos) instanceof SpreaderBlockEntity spreader) {
+            if (level.getBlockEntity(pos) instanceof SpreaderBlockEntity spreaderOG) {
+                spreader.setStoredBlock(spreaderOG.getStoredBlock());
+                spreader.setStoredBlockState(state);
+            }
+        }
+    }
 }
 
 

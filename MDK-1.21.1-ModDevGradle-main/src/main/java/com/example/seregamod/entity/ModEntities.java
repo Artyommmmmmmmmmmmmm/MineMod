@@ -1,6 +1,8 @@
 package com.example.seregamod.entity;
 import com.example.seregamod.SeregaMod;
+import com.example.seregamod.entity.attackAnimEntities.EarthSpike;
 import com.example.seregamod.entity.custom.*;
+import com.example.seregamod.entity.projectiles.SpikeProjectile;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -70,8 +72,8 @@ public class ModEntities {
                                     MobCategory.MONSTER
                             )
                             .sized(
-                                    0.5F,
-                                    1.0F
+                                    2.5F,
+                                    2F
                             )
                             .clientTrackingRange(20)
                             .build(
@@ -144,6 +146,54 @@ public class ModEntities {
                             .clientTrackingRange(20)
                             .build(
                                     "seregamod:stomper_entity"
+                            )
+            );
+    public static final Supplier<EntityType<SpikeProjectile>> SPIKE_PROJECTILE =
+            ENTITY_TYPES.register(
+                    "spike_projectile",
+                    () -> EntityType.Builder
+                            .of(
+                                    SpikeProjectile::new,
+                                    MobCategory.MISC
+                            )
+                            .sized(
+                                    0.2F,
+                                    0.2F
+                            )
+                            .build(
+                                    "seregamod:spike_projectile"
+                            )
+            );
+    public static final Supplier<EntityType<HydraliskEntity>> HYDRALISK_ENTITY =
+            ENTITY_TYPES.register(
+                    "hydralisk_entity",
+                    () -> EntityType.Builder
+                            .of(
+                                    HydraliskEntity::new,
+                                    MobCategory.MISC
+                            )
+                            .sized(
+                                    1.3F,
+                                    2.1F
+                            )
+                            .build(
+                                    "seregamod:hydralisk_entity"
+                            )
+            );
+    public static final Supplier<EntityType<EarthSpike>> EARTH_SPIKE =
+            ENTITY_TYPES.register(
+                    "earth_spike",
+                    () -> EntityType.Builder
+                            .of(
+                                    EarthSpike::new,
+                                    MobCategory.MISC
+                            )
+                            .sized(
+                                    0.1F,
+                                    0.1F
+                            )
+                            .build(
+                                    "seregamod:earth_spike"
                             )
             );
     public static void register(IEventBus eventBus) {

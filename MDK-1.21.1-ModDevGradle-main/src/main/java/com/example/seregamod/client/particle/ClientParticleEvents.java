@@ -14,3 +14,4 @@ public class ClientParticleEvents {
         event.registerSpriteSet(ModParticles.SMASHER_PARTICLE.get(), SmasherParticle.Provider::new);
     }
 }
+

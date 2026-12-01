@@ -1,15 +1,26 @@
 package com.example.seregamod.client;
 
 import com.example.seregamod.client.renderer.*;
+import com.example.seregamod.client.renderer.attacks.EarthSpikeRenderer;
 import com.example.seregamod.entity.ModEntities;
+import com.example.seregamod.entity.attackAnimEntities.EarthSpike;
 import com.example.seregamod.entity.custom.DraggerEntity;
 import com.example.seregamod.entity.custom.RopeNodeEntity;
 import com.example.seregamod.entity.custom.SlasherEntity;
 import com.example.seregamod.entity.custom.StomperEntity;
+import com.example.seregamod.models.attacks.EarthSpikeModel;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
 @EventBusSubscriber(modid = "seregamod", value = Dist.CLIENT)
 public class ClientModEvents {
@@ -48,6 +59,17 @@ public class ClientModEvents {
                 ModEntities.FORWARDER_ENTITY.get(),
                 ForwarderRenderer::new
         );
+        event.registerEntityRenderer(
+                ModEntities.SPIKE_PROJECTILE.get(),
+                SpikeProjectileRenderer::new
+        );
+        event.registerEntityRenderer(
+                ModEntities.HYDRALISK_ENTITY.get(),
+                HydraliskRenderer::new
+        );
+        event.registerEntityRenderer(
+                ModEntities.EARTH_SPIKE.get(),
+                EarthSpikeRenderer::new
+        );
     }
-
 }

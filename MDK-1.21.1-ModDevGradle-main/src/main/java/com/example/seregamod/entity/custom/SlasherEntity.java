@@ -2,12 +2,13 @@ package com.example.seregamod.entity.custom;
 
 import com.example.seregamod.client.fx.BoneBoundEffectExecutor;
 import com.example.seregamod.client.particle.ModParticles;
-import com.example.seregamod.goals.JumpAttackGoal;
-import com.example.seregamod.goals.PullGoal;
+import com.example.seregamod.goals.*;
 import com.lowdragmc.photon.client.fx.BlockEffectExecutor;
 import com.lowdragmc.photon.client.fx.EntityEffectExecutor;
 import com.lowdragmc.photon.client.fx.FX;
 import com.lowdragmc.photon.client.fx.FXHelper;
+import com.lowdragmc.photon.client.gameobject.emitter.beam.BeamEmitter;
+import com.lowdragmc.photon.client.gameobject.emitter.beam.BeamRuntime;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -40,8 +41,8 @@ public class SlasherEntity extends Monster implements GeoEntity {
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private Vec3 swordTip;
-//    private final FX fx = FXHelper.getFX(ResourceLocation.parse("seregamod:lasertrail"));
-//    private BoneBoundEffectExecutor effectExecutor = new BoneBoundEffectExecutor(!!(ClientLevel) level()!!);;
+    private final FX fx = FXHelper.getFX(ResourceLocation.parse("seregamod:beam"));
+    private BoneBoundEffectExecutor effectExecutor = new BoneBoundEffectExecutor((ClientLevel) level());;
     public SlasherEntity(EntityType<? extends Monster> entityType, Level level) {
         super(entityType, level);
         this.addTag("hivemind");
@@ -54,10 +55,12 @@ public class SlasherEntity extends Monster implements GeoEntity {
                 this, Player.class, 10,
                 false, false, null));
 //        this.goalSelector.addGoal(0, new PullGoal(this));
-        this.goalSelector.addGoal(0, new JumpAttackGoal(this));
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(
-                this, 1.0f, true
-        ));
+//        this.goalSelector.addGoal(0, new LayTumorGoal(this));
+        this.goalSelector.addGoal(1, new DirectionalAttackAimGoal<>(this, 20));
+//        this.goalSelector.addGoal(0, new JumpAttackGoal(this);
+//        this.goalSelector.addGoal(1, new MeleeAttackGoal(
+//                this, 1.0f, true
+//        ));
         super.registerGoals();
     }
 

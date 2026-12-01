@@ -15,6 +15,8 @@ import org.joml.Vector3f;
 
 import java.util.EnumSet;
 
+import static com.example.seregamod.goals.GoalUtility.meleeAttackExceptHive;
+
 public class ZerglingLungeAttackGoal extends Goal {
     private final ZerglingEntity mob;
     private double cooldown = 0;
@@ -66,29 +68,15 @@ public class ZerglingLungeAttackGoal extends Goal {
                 double y = this.mob.getTarget().getY() - this.mob.getY();
                 double z = this.mob.getTarget().getZ() - this.mob.getZ();
                 this.mob.setDeltaMovement(new Vec3(x, y, z).scale(0.33));
+                this.mob.lookAt(this.mob.getTarget(), 30.0F, 30.0F);
             }
 
             this.lungeDamageTimer--;
 
             if (this.lungeDamageTimer == 0) {
                 this.mob.setLungeActive(false);
-
-                AABB box = this.mob.getBoundingBox().inflate(1).expandTowards(this.mob.getLookAngle().scale(3));
-                if(this.mob instanceof ZerglingEntity) {
-                    this.mob.playAttackAnimation();
-                }
-                double x = this.mob.getX() - this.mob.getTarget().getX();
-                double y = this.mob.getY() - this.mob.getTarget().getY();
-                double z = this.mob.getZ() - this.mob.getTarget().getZ();
-                this.mob.setOnGround(false);
-                this.mob.setDeltaMovement(new Vec3(x, y, z).scale(0.5));
-                for (Entity mob : this.mob.level().getEntities(this.mob, box)) {
-                    if (mob instanceof LivingEntity) {
-                        if (!mob.getTags().contains("hivemind")) {
-                            mob.hurt(this.mob.damageSources().mobAttack(this.mob), (float) this.damage);
-                        }
-                    }
-                }
+                this.mob.playAttackAnimation();
+                meleeAttackExceptHive(this.mob, this.distance, 1, 2, this.damage);
                 this.cooldown = 20;
                 this.lungeDamageTimer = this.lungeDamageDelay;
             }

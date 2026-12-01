@@ -75,7 +75,7 @@ public class StomperStompAttackGoal extends Goal {
                         mob.setDeltaMovement(mob.getDeltaMovement().add(this.mob.getLookAngle().add(0, 0.4, 0).scale(2)));
                         if (mob.onGround() && mob instanceof Player) {
                             Vec3 velocity = mob.getDeltaMovement();
-                            mob.setDeltaMovement(mob.getDeltaMovement().add(velocity.x*1.83, velocity.y*0.4, velocity.z*1.83));
+                            mob.setDeltaMovement(mob.getDeltaMovement().add(velocity.x*1.83, 0, velocity.z*1.83));
                         }
                         mob.hurtMarked = true;
                     }

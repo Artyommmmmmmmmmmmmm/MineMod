@@ -34,7 +34,7 @@ import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
-public class ZerglingEntity extends Monster implements GeoEntity {
+public class ZerglingEntity extends InterfaceEntity implements GeoEntity {
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private Vec3 lastPos = Vec3.ZERO;

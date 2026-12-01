@@ -18,6 +18,7 @@ public class SpreaderBlockEntity extends BlockEntity {
     // Единственный блок, который хранит BlockEntity
     @Nullable
     private BlockPos storedBlockPos = null;
+    private BlockState storedBlockState = null;
 
     public SpreaderBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.SPREADER_BE.get(), pos, state);
@@ -38,12 +39,23 @@ public class SpreaderBlockEntity extends BlockEntity {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
         }
     }
+    @Nullable
+    public BlockState getStoredBlockState() {
+        return storedBlockState;
+    }
 
+    public void setStoredBlockState(@Nullable BlockState state) {
+        this.storedBlockState = state;
+        setChanged();
+    }
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         if (storedBlockPos != null) {
             tag.putLong("StoredBlockPos", storedBlockPos.asLong());
+        }
+        if (storedBlockState != null) {
+            tag.put("StoredBlock", NbtUtils.writeBlockState(storedBlockState));
         }
     }
 
@@ -55,6 +67,14 @@ public class SpreaderBlockEntity extends BlockEntity {
             storedBlockPos = BlockPos.of(tag.getLong("StoredBlockPos"));
         } else {
             storedBlockPos = null;
+        }
+        if (tag.contains("StoredBlock")) {
+            storedBlockState = NbtUtils.readBlockState(
+                    registries.lookupOrThrow(Registries.BLOCK),
+                    tag.getCompound("StoredBlock")
+            );
+        } else {
+            storedBlockState = null;
         }
     }
 

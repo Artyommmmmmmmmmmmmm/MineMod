@@ -22,14 +22,14 @@ public class DraggerRenderer extends GeoEntityRenderer<DraggerEntity> {
 
     @Override
     public void renderRecursively(PoseStack poseStack, DraggerEntity animatable, GeoBone bone, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, int colour) {
-        Optional<GeoBone> hammerBone = this.getGeoModel().getBone("bubbles");
+        Optional<GeoBone> hammerBone = this.getGeoModel().getBone("web_anchor");
 
         if (hammerBone.isPresent() && this.getAnimatable() instanceof DraggerEntity mob) {
             // Получаем мировую позицию кости
             Vector3d worldPos = hammerBone.get().getWorldPosition();
 
             // Сохраняем её в мобе для использования в tick()
-            mob.setHammerWorldPos(new Vec3(worldPos.x, worldPos.y, worldPos.z));
+            mob.setSpikeWorldPos(new Vec3(worldPos.x, worldPos.y, worldPos.z));
         }
         super.renderRecursively(poseStack, animatable, bone, renderType, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, colour);
     }

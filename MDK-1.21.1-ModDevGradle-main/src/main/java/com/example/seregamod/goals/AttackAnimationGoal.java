@@ -23,7 +23,7 @@ public class AttackAnimationGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (this.cooldown != 0) {
+        if (this.cooldown != 0 && this.mob.getTarget() != null) {
             this.cooldown--;
         }
         return this.cooldown == 0;

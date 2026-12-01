@@ -32,6 +32,10 @@ public class ModEntityAttributes {
                 ModEntities.FORWARDER_ENTITY.get(),           // Ваш EntityType
                 ForwarderEntity.createAttributes().build()    // Построенный AttributeSupplier
         );
+        event.put(
+                ModEntities.HYDRALISK_ENTITY.get(),           // Ваш EntityType
+                ForwarderEntity.createAttributes().build()    // Построенный AttributeSupplier
+        );
     }
 
 }
