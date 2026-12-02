@@ -56,6 +56,7 @@ public class DraggerEntity extends InterfaceEntity implements GeoEntity {
             SynchedEntityData.defineId(DraggerEntity.class, EntityDataSerializers.FLOAT);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private Vec3 spikeWorldPos = new Vec3(0, 0, 0);
+    public int opacity = 255;
     private BoneBoundEffectExecutor effectExecutor;
     private double range;
     private double noTargTimer;
@@ -96,6 +97,10 @@ public class DraggerEntity extends InterfaceEntity implements GeoEntity {
 
     @Override
     public void tick() {
+        this.opacity--;
+        if(this.opacity <= 1) {
+            this.opacity = 255;
+        }
         this.setOldSpikePos();
         this.setSpikePos();
         if (this.getTarget() != null) {
