@@ -196,6 +196,22 @@ public class ModEntities {
                                     "seregamod:earth_spike"
                             )
             );
+    public static final Supplier<EntityType<LurkerEntity>> LURKER_ENTITY =
+            ENTITY_TYPES.register(
+                    "lurker_entity",
+                    () -> EntityType.Builder
+                            .of(
+                                    LurkerEntity::new,
+                                    MobCategory.MISC
+                            )
+                            .sized(
+                                    1.5F,
+                                    1.8F
+                            )
+                            .build(
+                                    "seregamod:lurker_entity"
+                            )
+            );
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);
     }

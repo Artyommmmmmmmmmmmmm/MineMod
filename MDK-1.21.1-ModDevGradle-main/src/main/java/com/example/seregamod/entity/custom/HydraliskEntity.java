@@ -61,7 +61,7 @@ public class HydraliskEntity extends InterfaceEntity implements GeoEntity {
 
 //        this.goalSelector.addGoal(2, new EarthSpikeAttack(this));
 //        this.goalSelector.addGoal(2, new GrabPlayerGoal(this, 20, 5, 5));
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 20, 4, 3));
+        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 20, 4, 3, 10, 5));
         this.goalSelector.addGoal(2, new ShootSpikesGoal((this)));
         this.goalSelector.addGoal(3, new DirectionalAttackAimGoal<>(this, 20));
         this.goalSelector.addGoal(4, new FollowGoal(this, 1f, true));

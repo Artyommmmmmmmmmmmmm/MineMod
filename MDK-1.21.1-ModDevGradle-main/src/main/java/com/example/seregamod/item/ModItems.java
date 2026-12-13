@@ -37,6 +37,8 @@ public class ModItems {
             () -> new ForwarderEgg(new Item.Properties()));
     public static final DeferredItem<Item> HYDRALISK_EGG = ITEMS.register("hydralisk_egg",
             () -> new HydraliskEgg(new Item.Properties()));
+    public static final DeferredItem<Item> LURKER_EGG = ITEMS.register("lurker_egg",
+            () -> new LurkerEgg(new Item.Properties()));
 
     public static final DeferredItem<Item> ROPE_ITEM = ITEMS.register("rope_item",
             () -> new RopeItem(new Item.Properties()));

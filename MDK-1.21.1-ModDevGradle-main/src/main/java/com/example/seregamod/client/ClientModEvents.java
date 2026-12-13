@@ -71,5 +71,9 @@ public class ClientModEvents {
                 ModEntities.EARTH_SPIKE.get(),
                 EarthSpikeRenderer::new
         );
+        event.registerEntityRenderer(
+                ModEntities.LURKER_ENTITY.get(),
+                LurkerRenderer::new
+        );
     }
 }

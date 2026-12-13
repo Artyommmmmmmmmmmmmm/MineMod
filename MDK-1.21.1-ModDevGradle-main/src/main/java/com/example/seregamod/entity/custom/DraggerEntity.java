@@ -76,7 +76,7 @@ public class DraggerEntity extends InterfaceEntity implements GeoEntity {
         this.targetSelector.addGoal(0, new NearestAttackableTargetGoal<>(
                 this, Player.class, 10,
                 false, false, null));
-        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 20, 5, 6));
+        this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 20, 5, 6, 10, 10));
         this.goalSelector.addGoal(2, new DraggerPullGoal(this, this.range));
         this.goalSelector.addGoal(3, new DraggerWebShootGoal(this, this.range));
         this.goalSelector.addGoal(4, new DirectionalAttackAimGoal<>(this, 13));

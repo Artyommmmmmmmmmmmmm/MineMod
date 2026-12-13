@@ -9,18 +9,22 @@ import static com.example.seregamod.goals.GoalUtility.meleeAttackExceptHive;
 
 public class MeleeAttackGoal extends Goal {
     private final InterfaceEntity mob;
-    private double cooldown = 0;
+    private double cooldown;
+    private final double baseCooldown;
     private final double distance;
-    private final double damage = 5;
+    private final double damage;
     private final double animationDuration;
     private final double ticksBeforeAttack;
     private double timer;
-    public MeleeAttackGoal(InterfaceEntity mob, double animationDuration, double ticksBeforeAttack, double distance) {
+    public MeleeAttackGoal(InterfaceEntity mob, double animationDuration, double ticksBeforeAttack, double distance, double cooldown, double damage) {
         this. mob = mob;
         this.animationDuration = animationDuration;
         this.ticksBeforeAttack = ticksBeforeAttack;
         this.distance = distance;
         this.timer = animationDuration;
+        this.cooldown = cooldown;
+        this.baseCooldown = cooldown;
+        this.damage = damage;
         this.setFlags(EnumSet.of(Flag.JUMP));
     }
 
@@ -58,7 +62,7 @@ public class MeleeAttackGoal extends Goal {
             this.timer--;
         }
         if (this.timer == 0) {
-            this.cooldown = 20;
+            this.cooldown = this.baseCooldown;
         }
         super.tick();
     }

@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/MDK-1.21.1-ModDevGradle-main.iml" filepath="$PROJECT_DIR$/.idea/MDK-1.21.1-ModDevGradle-main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/com.example.seregamod.MDK-1.21.1-ModDevGradle-main.main.iml" filepath="$PROJECT_DIR$/.idea/modules/com.example.seregamod.MDK-1.21.1-ModDevGradle-main.main.iml" />
     </modules>
   </component>
 </project>
