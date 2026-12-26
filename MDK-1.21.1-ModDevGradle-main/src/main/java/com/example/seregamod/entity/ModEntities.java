@@ -212,6 +212,22 @@ public class ModEntities {
                                     "seregamod:lurker_entity"
                             )
             );
+    public static final Supplier<EntityType<ExampleEntity>> EXAMPLE_ENTITY =
+            ENTITY_TYPES.register(
+                    "example_entity",
+                    () -> EntityType.Builder
+                            .of(
+                                    ExampleEntity::new,
+                                    MobCategory.MISC
+                            )
+                            .sized(
+                                    0.8F,
+                                    1F
+                            )
+                            .build(
+                                    "seregamod:example_entity"
+                            )
+            );
     public static void register(IEventBus eventBus) {
         ENTITY_TYPES.register(eventBus);
     }

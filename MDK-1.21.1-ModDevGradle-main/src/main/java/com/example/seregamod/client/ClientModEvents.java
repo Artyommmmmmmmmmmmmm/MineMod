@@ -2,15 +2,19 @@ package com.example.seregamod.client;
 
 import com.example.seregamod.client.renderer.*;
 import com.example.seregamod.client.renderer.attacks.EarthSpikeRenderer;
+import com.example.seregamod.client.renderer.azurelibRenderer.ClawItemRenderer;
 import com.example.seregamod.entity.ModEntities;
 import com.example.seregamod.entity.attackAnimEntities.EarthSpike;
 import com.example.seregamod.entity.custom.DraggerEntity;
 import com.example.seregamod.entity.custom.RopeNodeEntity;
 import com.example.seregamod.entity.custom.SlasherEntity;
 import com.example.seregamod.entity.custom.StomperEntity;
+import com.example.seregamod.item.ModItems;
 import com.example.seregamod.models.attacks.EarthSpikeModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import mod.azure.azurelib.common.animation.cache.AzIdentityRegistry;
+import mod.azure.azurelib.common.render.item.AzItemRendererRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -19,6 +23,8 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 
@@ -75,5 +81,25 @@ public class ClientModEvents {
                 ModEntities.LURKER_ENTITY.get(),
                 LurkerRenderer::new
         );
+        event.registerEntityRenderer(
+                ModEntities.EXAMPLE_ENTITY.get(),
+                ExampleRenderer::new
+        );
+
+//        event.enqueueWork(() -> {
+//            AzItemRendererRegistry.register(
+//                    ClawItemRenderer::new,
+//                    ModItems.CLAW_ITEM.get()
+//            );
+//        });
+
+    }
+    @SubscribeEvent
+    private static void onClientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            AzItemRendererRegistry.register(ClawItemRenderer::new,
+                    ModItems.CLAW_ITEM.get()
+            );
+        });
     }
 }

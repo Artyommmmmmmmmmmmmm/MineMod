@@ -3,6 +3,7 @@ package com.example.seregamod.item;
 import com.example.seregamod.SeregaMod;
 //import com.example.seregamod.item.custom.ExtraLegItem;
 import com.example.seregamod.entity.ModEntities;
+import com.example.seregamod.item.animated.ClawItem;
 import com.example.seregamod.item.custom.*;
 import com.example.seregamod.item.eggs.*;
 import net.minecraft.world.item.*;
@@ -39,11 +40,15 @@ public class ModItems {
             () -> new HydraliskEgg(new Item.Properties()));
     public static final DeferredItem<Item> LURKER_EGG = ITEMS.register("lurker_egg",
             () -> new LurkerEgg(new Item.Properties()));
+    public static final DeferredItem<Item> EXAMPLE_EGG = ITEMS.register("example_egg",
+            () -> new ExampleEgg(new Item.Properties()));
 
     public static final DeferredItem<Item> ROPE_ITEM = ITEMS.register("rope_item",
             () -> new RopeItem(new Item.Properties()));
     public static final DeferredItem<Item> GRAPLE = ITEMS.register("graple",
             () -> new GrapleItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> CLAW_ITEM = ITEMS.register("claw_item",
+            () -> new ClawItem(new Item.Properties().stacksTo(1)));
 
     public static final DeferredItem<SwordItem> SEREGA_SWORD = ITEMS.register("serega_sword",
             () -> new SwordItem(ModToolTiers.SEREGA,

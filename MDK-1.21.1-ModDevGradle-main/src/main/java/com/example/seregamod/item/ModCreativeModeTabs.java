@@ -23,6 +23,7 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.PISKA);
                 output.accept(ModBlocks.SEREGA_BLOCK);
                 output.accept(ModItems.TNTCASTER);
+                output.accept(ModItems.CLAW_ITEM);
 
                 output.accept(ModBlocks.SPREADER_BLOCK);
                 output.accept(ModBlocks.TUMOR_BLOCK);
@@ -52,6 +53,7 @@ public class ModCreativeModeTabs {
                 output.accept(ModItems.FORWARDER_EGG);
                 output.accept(ModItems.HYDRALISK_EGG);
                 output.accept(ModItems.LURKER_EGG);
+                output.accept(ModItems.EXAMPLE_EGG);
 
                 output.accept(ModItems.ROPE_ITEM);
 

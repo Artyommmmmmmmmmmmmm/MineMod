@@ -40,6 +40,10 @@ public class ModEntityAttributes {
                 ModEntities.LURKER_ENTITY.get(),           // Ваш EntityType
                 LurkerEntity.createAttributes().build()    // Построенный AttributeSupplier
         );
+        event.put(
+                ModEntities.EXAMPLE_ENTITY.get(),           // Ваш EntityType
+                LurkerEntity.createAttributes().build()    // Построенный AttributeSupplier
+        );
     }
 
 }

@@ -25,6 +25,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.TNTCASTER.get());
         basicItem(ModItems.CONJOINER.get());
         basicItem(ModItems.GRAPLE.get());
+//        basicItem(ModItems.CLAW_ITEM.get());
 
         buttonItem(ModBlocks.SPREADER_BUTTON, ModBlocks.SPREADER_BLOCK);
         fenceItem(ModBlocks.SPREADER_FENCE, ModBlocks.SPREADER_BLOCK);

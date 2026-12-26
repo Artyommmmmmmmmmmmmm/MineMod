@@ -91,5 +91,10 @@
       <option name="name" value="FirstDark snapshots" />
       <option name="url" value="https://maven.firstdark.dev/snapshots" />
     </remote-repository>
+    <remote-repository>
+      <option name="id" value="AzureDoom Mods" />
+      <option name="name" value="AzureDoom Mods" />
+      <option name="url" value="https://maven.azuredoom.com/mods" />
+    </remote-repository>
   </component>
 </project>

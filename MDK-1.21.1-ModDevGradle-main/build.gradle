@@ -45,6 +45,10 @@ repositories {
         }
     }
     maven {
+        name = "AzureDoom Mods"
+        url = "https://maven.azuredoom.com/mods"
+    }
+    maven {
         name = "FirstDark snapshots"
         url = "https://maven.firstdark.dev/snapshots"
     }
@@ -141,6 +145,7 @@ dependencies {
     implementation("com.lowdragmc.ldlib2:ldlib2-neoforge-${minecraft_version}:${ldlib2_version}:all") {
         transitive = false
     }
+    implementation "mod.azure.azurelib:azurelib-neo-${minecraft_version}:${azurelib_version}"
     localRuntime "curse.maven:worldedit-225608:5830452"
     // Сам Photon
     implementation("com.lowdragmc.photon:photon-neoforge-${minecraft_version}:${photon_version}") {
